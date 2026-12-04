@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hicham Khezzane | هشام خزان — Interactive Executive CV</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Arabic"', '"Segoe UI"', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            petrol: {
+              50: '#eef7f8',
+              100: '#d7ecef',
+              200: '#b0d8de',
+              400: '#1f8a96',
+              500: '#0e7480',
+              600: '#0f4c5c',
+              700: '#0b3c49',
+              800: '#082c36',
+              900: '#051e25',
+            },
+            vcard: {
+              bg: '#071419',
+              card: '#0d2027',
+              surface: '#122a33',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Inter", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .glass {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .profile-banner-clip {
+      clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+    }
+    .vcard-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .vcard-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .vcard-scroll::-webkit-scrollbar-thumb {
+      background: rgba(15, 76, 92, 0.35);
+      border-radius: 9999px;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-active {
+      animation: panelIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: #0f4c5c;
+      margin-inline-start: 3px;
+      vertical-align: middle;
+      animation: blinkCaret 0.85s infinite;
+    }
+    .dark .typing-caret {
+      background-color: #2dd4bf;
+    }
+    .timeline-rail {
+      border-inline-start: 1.5px solid rgba(15, 76, 92, 0.2);
+      padding-inline-start: 1.15rem;
+    }
+    .dark .timeline-rail {
+      border-inline-start-color: rgba(255, 255, 255, 0.14);
+    }
+    .timeline-dot {
+      position: absolute;
+      inset-inline-start: -1.5rem;
+      top: 0.35rem;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
+      .vcard-scroll { max-height: none !important; overflow: visible !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#06090f] text-slate-900 dark:bg-[#04070c] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden flex items-center justify-center p-0 sm:p-4 lg:p-8">
+
+  <!-- Animated Petrol-Green Digital Constellation Canvas -->
+  <canvas id="bgCanvas" class="pointer-events-none fixed inset-0 h-full w-full opacity-75 dark:opacity-70 no-print"></canvas>
+  <div class="pointer-events-none fixed -top-32 -right-32 h-96 w-96 rounded-full bg-petrol-400/25 blur-[130px] no-print"></div>
+  <div class="pointer-events-none fixed -bottom-32 -left-32 h-96 w-96 rounded-full bg-teal-500/20 blur-[130px] no-print"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-full bg-petrol-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-2xl no-print">
+    <i data-lucide="check" class="h-4 w-4"></i>
+    <span id="toastText">Copied successfully</span>
+  </div>
+
+  <!-- Main RyanCV Floating Split-Card Stage -->
+  <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-stretch lg:items-center gap-3 lg:gap-0">
+
+    <!-- 1. Vertical Icon Navigation Rail -->
+    <nav aria-label="Main Navigation" class="no-print sticky top-0 z-30 lg:static flex lg:flex-col items-center justify-between lg:justify-center gap-1 bg-[#eef3f3] dark:bg-vcard-card glass border-b lg:border border-[#c7dbde] dark:border-white/10 lg:rounded-2xl p-2 lg:me-3 shadow-xl shadow-petrol-900/5 shrink-0">
+      <button type="button" data-tab="about" class="nav-tab flex flex-col items-center justify-center gap-1 rounded-xl px-2.5 py-2 lg:w-16 text-[11px] font-bold bg-petrol-600 text-white shadow-sm transition">
+        <i data-lucide="user-round" class="h-4 w-4"></i>
+        <span data-i18n="nav_about">About</span>
+      </button>
+      <button type="button" data-tab="resume" class="nav-tab flex flex-col items-center justify-center gap-1 rounded-xl px-2.5 py-2 lg:w-16 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-petrol-600 dark:hover:text-teal-300 transition">
+        <i data-lucide="file-text" class="h-4 w-4"></i>
+        <span data-i18n="nav_resume">Resume</span>
+      </button>
+      <button type="button" data-tab="certificates" class="nav-tab flex flex-col items-center justify-center gap-1 rounded-xl px-2.5 py-2 lg:w-16 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-petrol-600 dark:hover:text-teal-300 transition">
+        <i data-lucide="award" class="h-4 w-4"></i>
+        <span data-i18n="nav_certs">Diplomas</span>
+      </button>
+      <button type="button" data-tab="contact" class="nav-tab flex flex-col items-center justify-center gap-1 rounded-xl px-2.5 py-2 lg:w-16 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-petrol-600 dark:hover:text-teal-300 transition">
+        <i data-lucide="send" class="h-4 w-4"></i>
+        <span data-i18n="nav_contact">Contact</span>
+      </button>
+
+      <div class="hidden lg:block w-8 h-px bg-petrol-100 dark:bg-white/10 my-1"></div>
+
+      <!-- Prominent Bilingual Language Toggle (EN <-> عربي) -->
+      <button id="langToggle" type="button" class="flex flex-col items-center justify-center gap-0.5 rounded-xl px-2.5 py-2 lg:w-16 text-[11px] font-extrabold bg-petrol-50 dark:bg-teal-500/15 text-petrol-700 dark:text-teal-300 border border-petrol-200 dark:border-teal-500/30 hover:bg-petrol-600 hover:text-white transition" title="Switch Language / تبديل اللغة">
+        <i data-lucide="languages" class="h-4 w-4"></i>
+        <span id="langBadge">عربي</span>
+      </button>
+
+      <!-- Optional Theme Toggle -->
+      <button id="themeToggle" type="button" class="flex flex-col items-center justify-center gap-0.5 rounded-xl px-2.5 py-2 lg:w-16 text-[10px] font-bold text-slate-500 dark:text-amber-300 hover:bg-petrol-50 dark:hover:bg-white/5 transition" aria-label="Toggle Theme">
+        <i data-lucide="moon" class="h-4 w-4"></i>
+        <span class="hidden lg:inline" data-i18n="nav_theme">Theme</span>
+      </button>
+    </nav>
+
+    <!-- 2. Luxurious White & Petrol-Green Elevated Profile Card -->
+    <aside class="relative z-20 w-full lg:w-[365px] shrink-0 bg-[#f2f6f6] dark:bg-vcard-card border border-[#c7dbde] dark:border-white/10 sm:rounded-3xl shadow-2xl shadow-petrol-900/10 overflow-hidden flex flex-col justify-between lg:h-[650px]">
+      <div>
+        <!-- Deep Petrol Angled Header Banner -->
+        <div class="relative h-40 bg-gradient-to-br from-petrol-700 via-petrol-600 to-petrol-600 profile-banner-clip overflow-hidden">
+          <div class="absolute top-3.5 inset-x-4 flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-[11px] font-bold text-white glass">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              <span data-i18n="status_badge">Available for Private Schools</span>
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 px-2.5 py-1 text-[10px] font-bold text-white glass">
+              <i data-lucide="badge-check" class="h-3 w-3 text-emerald-300"></i>
+              <span data-i18n="verified_badge">Verified</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Real Portrait Avatar -->
+        <div class="relative -mt-16 flex flex-col items-center px-6 text-center">
+          <div class="relative h-28 w-28 rounded-full bg-gradient-to-br from-petrol-600 via-petrol-400 to-emerald-400 p-1 shadow-xl shadow-petrol-900/20">
+            <img src="data:image/jpeg;base64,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" alt="Hicham Khezzane — هشام خزان" class="h-full w-full rounded-full object-cover object-top bg-white" />
+            <span class="absolute bottom-1 right-1 h-4 w-4 rounded-full bg-emerald-500 ring-4 ring-[#f2f6f6] dark:ring-vcard-card"></span>
+          </div>
+
+          <h1 class="mt-3.5 text-2xl font-extrabold text-petrol-900 dark:text-white tracking-tight" data-i18n="full_name">Hicham Khezzane</h1>
+          <div class="text-xs font-semibold text-slate-400 tracking-widest mt-0.5" data-i18n="sub_name">هشام خزان</div>
+
+          <!-- Animated Typing Subtitle -->
+          <div class="mt-2 h-6 text-sm font-bold text-petrol-600 dark:text-teal-300">
+            <span id="typingText">Computer Science State Engineer</span><span class="typing-caret"></span>
+          </div>
+
+          <!-- Social & Direct Action Icon Row -->
+          <div class="mt-4 flex items-center justify-center gap-2.5 no-print">
+            <a href="https://www.facebook.com/profile.php?id=61595267019724&locale=ar_AR" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-50 dark:bg-white/5 border border-petrol-100 dark:border-white/10 text-petrol-700 dark:text-slate-200 hover:bg-petrol-600 hover:text-white hover:border-petrol-600 transition" title="FahmTech Facebook">
+              <i data-lucide="facebook" class="h-4 w-4"></i>
+            </a>
+            <a href="https://wa.me/213696550066" target="_blank" rel="noopener noreferrer" class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-50 dark:bg-white/5 border border-petrol-100 dark:border-white/10 text-petrol-700 dark:text-slate-200 hover:bg-petrol-600 hover:text-white hover:border-petrol-600 transition" title="WhatsApp: 0696550066">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+            </a>
+            <a href="tel:0696550066" class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-50 dark:bg-white/5 border border-petrol-100 dark:border-white/10 text-petrol-700 dark:text-slate-200 hover:bg-petrol-600 hover:text-white hover:border-petrol-600 transition" title="0696550066">
+              <i data-lucide="phone" class="h-4 w-4"></i>
+            </a>
+            <a href="mailto:khezzanehichamdev@gmail.com" class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-50 dark:bg-white/5 border border-petrol-100 dark:border-white/10 text-petrol-700 dark:text-slate-200 hover:bg-petrol-600 hover:text-white hover:border-petrol-600 transition" title="khezzanehichamdev@gmail.com">
+              <i data-lucide="mail" class="h-4 w-4"></i>
+            </a>
+            <button id="openAssistantCardBtn" type="button" class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-600 text-white shadow-md shadow-petrol-600/20 hover:bg-petrol-500 transition" title="Smart Assistant">
+              <i data-lucide="sparkles" class="h-4 w-4"></i>
+            </button>
+          </div>
+
+          <!-- Icon-Rich Contact Info List -->
+          <div class="mt-4 w-full space-y-2.5 border-t border-petrol-100 dark:border-white/10 pt-4 text-xs text-slate-600 dark:text-slate-300">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="phone-call" class="h-3.5 w-3.5 text-petrol-600 dark:text-teal-400"></i><span data-i18n="lbl_phone">Phone</span></span>
+              <button id="copyPhoneBtn" type="button" class="font-bold text-petrol-900 dark:text-white hover:text-petrol-500 transition ltr">0696550066</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="at-sign" class="h-3.5 w-3.5 text-petrol-500 dark:text-teal-400"></i><span data-i18n="lbl_email">Email</span></span>
+              <button id="copyEmailBtn" type="button" class="font-bold text-petrol-900 dark:text-white hover:text-petrol-500 transition truncate max-w-[195px] ltr">khezzanehichamdev@gmail.com</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3.5 w-3.5 text-petrol-600 dark:text-teal-400"></i><span data-i18n="lbl_loc">Location</span></span>
+              <span class="font-bold text-petrol-900 dark:text-white" data-i18n="val_loc">Debila, El Oued, Algeria</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="play-circle" class="h-3.5 w-3.5 text-petrol-500 dark:text-teal-400"></i><span data-i18n="lbl_page">Platform</span></span>
+              <a href="https://www.facebook.com/profile.php?id=61595267019724&locale=ar_AR" target="_blank" rel="noopener noreferrer" class="font-bold text-petrol-600 dark:text-teal-300 hover:underline inline-flex items-center gap-1">
+                <span data-i18n="val_page">FahmTech Page</span>
+                <i data-lucide="external-link" class="h-3 w-3"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Bottom Action Bar -->
+      <div class="grid grid-cols-2 border-t border-petrol-100 dark:border-white/10 text-xs font-extrabold no-print mt-3">
+        <button id="printBtn" type="button" class="flex items-center justify-center gap-2 py-4 text-petrol-800 dark:text-slate-200 hover:bg-petrol-50 dark:hover:bg-white/5 border-e border-petrol-100 dark:border-white/10 transition">
+          <i data-lucide="printer" class="h-4 w-4 text-petrol-600 dark:text-teal-400"></i>
+          <span data-i18n="btn_print">Print CV</span>
+        </button>
+        <button id="goContactBtn" type="button" class="flex items-center justify-center gap-2 py-4 bg-petrol-600 hover:bg-petrol-500 text-white transition">
+          <i data-lucide="calendar-check" class="h-4 w-4"></i>
+          <span data-i18n="btn_demo">Demo Class</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 3. Scrollable Crisp White Content Card -->
+    <main class="relative z-10 flex-1 bg-[#eef3f3] dark:bg-vcard-card glass border border-[#c7dbde] dark:border-white/10 sm:rounded-3xl shadow-2xl shadow-petrol-900/5 lg:h-[610px] overflow-y-auto vcard-scroll p-6 sm:p-8 lg:-ms-1">
+
+      <!-- TAB 1: ABOUT -->
+      <section id="panel-about" class="tab-panel panel-active space-y-7">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-petrol-900 dark:text-white flex items-center gap-2.5 pb-3 border-b border-petrol-100 dark:border-white/10">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-petrol-50 dark:bg-teal-500/15 text-petrol-600 dark:text-teal-300">
+              <i data-lucide="user-check" class="h-4 w-4"></i>
+            </span>
+            <span data-i18n="about_title">About Me</span>
+          </h2>
+          <p id="aboutBio" class="mt-4 text-sm sm:text-[15px] leading-8 text-slate-600 dark:text-slate-300"></p>
+        </div>
+
+        <!-- Quick Facts with Icons -->
+        <div id="factsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm"></div>
+
+        <!-- Services with Icons -->
+        <div>
+          <h3 class="text-lg font-extrabold text-petrol-900 dark:text-white flex items-center gap-2.5 pb-3 border-b border-petrol-100 dark:border-white/10">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-petrol-50 dark:bg-teal-500/15 text-petrol-600 dark:text-teal-300">
+              <i data-lucide="layers" class="h-4 w-4"></i>
+            </span>
+            <span data-i18n="services_title">What I Offer Your School</span>
+          </h3>
+          <div id="servicesGrid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: RESUME -->
+      <section id="panel-resume" class="tab-panel hidden space-y-7">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-petrol-900 dark:text-white flex items-center gap-2.5 pb-3 border-b border-petrol-100 dark:border-white/10">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-petrol-50 dark:bg-teal-500/15 text-petrol-600 dark:text-teal-300">
+            <i data-lucide="file-badge" class="h-4 w-4"></i>
+          </span>
+          <span data-i18n="resume_title">Professional &amp; Academic Resume</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 text-sm font-extrabold text-petrol-700 dark:text-teal-300">
+              <i data-lucide="briefcase" class="h-4 w-4"></i>
+              <span data-i18n="exp_heading">Experience</span>
+            </div>
+            <div id="expTimeline" class="space-y-4 timeline-rail"></div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 text-sm font-extrabold text-petrol-600 dark:text-teal-300">
+              <i data-lucide="graduation-cap" class="h-4 w-4"></i>
+              <span data-i18n="edu_heading">Education &amp; Certifications</span>
+            </div>
+            <div id="eduTimeline" class="space-y-4 timeline-rail"></div>
+          </div>
+        </div>
+
+        <!-- Icon-Rich Filterable Skills Matrix -->
+        <div class="pt-2 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-petrol-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="wrench" class="h-4 w-4 text-petrol-600 dark:text-teal-400"></i>
+              <span data-i18n="skills_heading">Technical Tools &amp; Skills</span>
+            </h3>
+            <div id="skillFilterBar" class="flex flex-wrap gap-1.5 no-print"></div>
+          </div>
+          <div id="skillsPills" class="flex flex-wrap gap-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CERTIFICATES -->
+      <section id="panel-certificates" class="tab-panel hidden space-y-6">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-petrol-900 dark:text-white flex items-center gap-2.5 pb-3 border-b border-petrol-100 dark:border-white/10">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-petrol-50 dark:bg-teal-500/15 text-petrol-600 dark:text-teal-300">
+            <i data-lucide="shield-check" class="h-4 w-4"></i>
+          </span>
+          <span data-i18n="certs_title">Official Verified Diplomas &amp; Certifications</span>
+        </h2>
+        <div id="certsList" class="grid grid-cols-1 gap-4"></div>
+      </section>
+
+      <!-- TAB 5: CONTACT -->
+      <section id="panel-contact" class="tab-panel hidden space-y-6">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-petrol-900 dark:text-white flex items-center gap-2.5 pb-3 border-b border-petrol-100 dark:border-white/10">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-petrol-50 dark:bg-teal-500/15 text-petrol-600 dark:text-teal-300">
+            <i data-lucide="mail-open" class="h-4 w-4"></i>
+          </span>
+          <span data-i18n="contact_title">Contact &amp; Book a Demo Class</span>
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <a href="tel:0696550066" class="flex items-center gap-3 rounded-2xl bg-[#e3eded] dark:bg-vcard-surface/70 border border-petrol-100 dark:border-white/10 p-4 hover:border-petrol-500 transition">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-600 text-white"><i data-lucide="phone" class="h-5 w-5"></i></div>
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="contact_phone_lbl">Direct Phone</div>
+              <div class="font-extrabold text-petrol-900 dark:text-white ltr">0696550066</div>
+            </div>
+          </a>
+
+          <a href="mailto:khezzanehichamdev@gmail.com" class="flex items-center gap-3 rounded-2xl bg-[#e3eded] dark:bg-vcard-surface/70 border border-petrol-100 dark:border-white/10 p-4 hover:border-petrol-500 transition">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-500 text-white"><i data-lucide="mail" class="h-5 w-5"></i></div>
+            <div class="min-w-0">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="contact_email_lbl">Email Address</div>
+              <div class="font-extrabold text-petrol-900 dark:text-white truncate ltr">khezzanehichamdev@gmail.com</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Demo Class Invitation Form -->
+        <div class="rounded-2xl border border-petrol-200 dark:border-teal-500/30 bg-[#e3eded] dark:bg-vcard-surface/70 p-5 space-y-4 no-print">
+          <div class="flex items-center gap-2 text-sm font-extrabold text-petrol-900 dark:text-white">
+            <i data-lucide="calendar-plus" class="h-4 w-4 text-petrol-600 dark:text-teal-400"></i>
+            <span data-i18n="invite_title">Generate a Demo-Class Invitation in Seconds</span>
+          </div>
+          <form id="inviteForm" class="space-y-3 text-xs sm:text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="schoolNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="invite_school_lbl">Private School Name</label>
+                <input id="schoolNameInput" type="text" placeholder="e.g., Al-Najah Private School" class="w-full rounded-xl border border-petrol-200 dark:border-white/15 bg-white dark:bg-vcard-bg px-3.5 py-2.5 text-slate-900 dark:text-white focus:border-petrol-600 focus:outline-none" />
+              </div>
+              <div>
+                <label for="programSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="invite_prog_lbl">Target Program</label>
+                <select id="programSelect" class="w-full rounded-xl border border-petrol-200 dark:border-white/15 bg-white dark:bg-vcard-bg px-3.5 py-2.5 text-slate-900 dark:text-white focus:border-petrol-600 focus:outline-none"></select>
+              </div>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-petrol-600 hover:bg-petrol-500 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-petrol-600/20 transition">
+              <i data-lucide="copy-check" class="h-4 w-4"></i>
+              <span data-i18n="invite_btn">Copy Ready Invitation Message</span>
+            </button>
+          </form>
+          <div id="invitePreview" class="hidden rounded-xl bg-white dark:bg-vcard-bg border border-petrol-200 dark:border-teal-500/30 p-3.5 text-xs text-petrol-800 dark:text-teal-300 leading-relaxed"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Slide-Over Bilingual Smart Assistant Drawer -->
+  <div id="assistantDrawer" class="fixed inset-0 z-50 hidden justify-end bg-petrol-900/50 glass no-print">
+    <div class="w-full max-w-md h-full bg-white dark:bg-vcard-card border-s border-petrol-100 dark:border-white/10 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-petrol-100 dark:border-white/10 bg-petrol-50/50 dark:bg-transparent">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-petrol-600 text-white">
+            <i data-lucide="bot" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-petrol-900 dark:text-white" data-i18n="ai_title">Hicham Khezzane Smart Assistant</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="ai_sub">Instant answers for school directors</p>
+          </div>
+        </div>
+        <button id="closeAssistantBtn" type="button" class="text-slate-400 hover:text-petrol-900 dark:hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div id="qaChips" class="p-4 border-b border-petrol-100 dark:border-white/10 flex flex-wrap gap-1.5"></div>
+
+      <div id="chatLog" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <form id="chatForm" class="p-4 border-t border-petrol-100 dark:border-white/10 flex gap-2">
+        <input id="chatInput" type="text" placeholder="Ask a question here..." class="flex-1 rounded-full border border-petrol-200 dark:border-white/15 bg-petrol-50/40 dark:bg-vcard-bg px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-petrol-600 focus:outline-none" />
+        <button type="submit" class="inline-flex items-center gap-1 rounded-full bg-petrol-600 hover:bg-petrol-500 px-4 py-2.5 text-xs font-extrabold text-white transition">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          <span data-i18n="ai_send">Send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let currentLang = 'en';
+      let currentTrack = 'middle';
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const txt = document.getElementById('toastText');
+        if (!toast || !txt) return;
+        txt.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast(text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Bilingual Dictionary
+      const i18n = {
+        en: {
+          dir: 'ltr',
+          langBadge: 'عربي',
+          nav_about: 'About',
+          nav_resume: 'Resume',
+          nav_programs: 'Courses',
+          nav_certs: 'Diplomas',
+          nav_contact: 'Contact',
+          nav_theme: 'Theme',
+          status_badge: 'Available for Private Schools',
+          verified_badge: 'Verified',
+          full_name: 'Hicham Khezzane',
+          sub_name: 'هشام خزان',
+          lbl_phone: 'Phone',
+          lbl_email: 'Email',
+          lbl_loc: 'Location',
+          val_loc: 'Debila, El Oued, Algeria',
+          lbl_page: 'Platform',
+          val_page: 'FahmTech Page',
+          btn_print: 'Print CV',
+          btn_demo: 'Demo Class',
+          about_title: 'About Me',
+          about_bio: 'My core strength is a <strong>creative, visual explanation style</strong> that turns complex technology into clear, memorable understanding for every student—proven daily on my educational page <strong>FahmTech</strong> and through prior experience teaching computers to children and leading training workshops. Alongside my <strong>Master’s in Distributed Systems &amp; Artificial Intelligence</strong> (University of El Oued, 2012), I bring <strong>10 years of professional experience as a State Engineer in Taxation</strong>, combining discipline, analytical precision, and inspiring pedagogy for Middle &amp; High School IT, Excel/Word, and video design courses.',
+          services_title: 'What I Offer Your School',
+          resume_title: 'Professional & Academic Resume',
+          exp_heading: 'Experience',
+          edu_heading: 'Education & Certifications',
+          skills_heading: 'Technical Tools & Skills',
+          programs_title: 'Ready-to-Launch School Programs',
+          tab_middle: 'Middle School',
+          tab_high: 'High School',
+          tab_video: 'Video Design',
+          fahm_banner_sub: 'Watch my teaching style in action',
+          fahm_banner_title: 'FahmTech Educational Page on Facebook',
+          fahm_banner_btn: 'Visit Page',
+          certs_title: 'Official Verified Diplomas & Certifications',
+          contact_title: 'Contact & Book a Demo Class',
+          contact_phone_lbl: 'Direct Phone',
+          contact_email_lbl: 'Email Address',
+          invite_title: 'Generate a Demo-Class Invitation in Seconds',
+          invite_school_lbl: 'Private School Name',
+          invite_school_ph: 'e.g., Al-Najah Private School',
+          invite_prog_lbl: 'Target Program',
+          invite_btn: 'Copy Ready Invitation Message',
+          ai_title: 'Hicham Khezzane Smart Assistant',
+          ai_sub: 'Instant answers for school directors',
+          ai_send: 'Send',
+          ai_ph: 'Ask a question here...',
+          ai_welcome: 'Welcome! Click any preset question above or ask below to quickly explore <strong>Hicham Khezzane</strong>’s qualifications.',
+          toast_phone: 'Phone copied: 0696550066',
+          toast_email: 'Email address copied',
+          toast_invite: 'Invitation message copied!',
+          roles: [
+            'Creative Tech Educator (FahmTech)',
+            'State Engineer in Taxation (10 Yrs Exp)',
+            'Master in AI & Distributed Systems',
+            'IT Trainer & Pro Video Designer',
+            'Founder of FahmTech Page'
+          ],
+          facts: [
+            { icon: 'briefcase', label: 'Experience', value: '10 Yrs — State Engineer in Taxation' },
+            { icon: 'book-open', label: 'Teaching', value: 'Middle/High IT + Video Courses' },
+            { icon: 'map-pin', label: 'Location', value: 'Debila, El Oued, Algeria' },
+            { icon: 'check-circle-2', label: 'Status', value: 'Available for Demo Class', highlight: true }
+          ],
+          services: [
+            { icon: 'monitor', title: 'Middle & High School IT Classes', desc: 'Engaging computer science lessons covering fundamentals, programming logic, and safe digital habits.' },
+            { icon: 'file-spreadsheet', title: 'Excel, Word & Office Training Courses', desc: 'Practical training workshops in Microsoft Excel, Word, PowerPoint, and Outlook for students and trainees.' },
+            { icon: 'film', title: 'Professional Video Design Courses', desc: 'Hands-on workshops in video production, Photoshop, Illustrator, and modern AI creative tools.' },
+            { icon: 'globe', title: 'Web Design & FahmTech Pedagogy', desc: 'Modern web design fundamentals paired with the creative, simplified teaching style live on FahmTech.' }
+          ],
+          exp: [
+            { icon: 'landmark', period: '10 Years', title: 'State Engineer in Taxation', desc: '10 years of professional public-sector engineering experience in information systems, data organization, and institutional rigor.' },
+            { icon: 'play-circle', period: 'Present', title: 'Founder & Creative Educator — FahmTech Page', desc: 'Delivering simplified, creative visual tech explanations designed to build genuine understanding.' },
+            { icon: 'users', period: 'Previous', title: 'Kids Computer Instructor & Trainer', desc: 'Taught computer fundamentals to young children and led practical training workshops.' },
+            { icon: 'code-2', period: 'Hands-On', title: 'Programmer & Pro Video/Graphic Designer', desc: 'Software programming and professional visual/video design with Adobe tools & AI.' }
+          ],
+          edu: [
+            { icon: 'shield-check', period: 'April 2015', title: 'Alarm, CCTV & Telephone Systems Installation', desc: 'École de Technologie Appliquée (ETA) — Sétif' },
+            { icon: 'graduation-cap', period: 'Sept 2012', title: 'Master in Distributed Systems & AI', desc: 'University of El Oued (Computer Science Dept.)' },
+            { icon: 'kanban', period: 'Engineering & Mgmt', title: 'CS State Engineer + Project Management', desc: 'State Engineer in Computer Science & Project Management Certificate' }
+          ],
+          skillCats: [
+            { key: 'all', label: 'All' },
+            { key: 'design', label: 'Design & Web' },
+            { key: 'office', label: 'Office & Teaching' },
+            { key: 'tech', label: 'Tech & AI' }
+          ],
+          skills: [
+            { icon: 'globe', name: 'Web Design', cat: 'design', accent: true },
+            { icon: 'clapperboard', name: 'Pro Video Design', cat: 'design', accent: true },
+            { icon: 'image', name: 'Adobe Photoshop', cat: 'design', accent: true },
+            { icon: 'pen-tool', name: 'Adobe Illustrator', cat: 'design', accent: true },
+            { icon: 'graduation-cap', name: 'Teaching & Training', cat: 'office', accent: true },
+            { icon: 'table', name: 'Microsoft Excel', cat: 'office' },
+            { icon: 'file-text', name: 'Microsoft Word', cat: 'office' },
+            { icon: 'presentation', name: 'PowerPoint', cat: 'office' },
+            { icon: 'mail-check', name: 'Outlook', cat: 'office' },
+            { icon: 'terminal', name: 'Programming', cat: 'tech' },
+            { icon: 'brain-circuit', name: 'AI Tools & Workflows', cat: 'tech' },
+            { icon: 'folder-kanban', name: 'Project Management', cat: 'office' },
+            { icon: 'cctv', name: 'CCTV & Alarm Systems', cat: 'tech' }
+          ],
+          tracks: {
+            middle: {
+              icon: 'laptop',
+              title: 'Middle School Computer Science',
+              desc: 'Turning IT class into an engaging, hands-on workshop that builds real digital confidence.',
+              items: [
+                { icon: 'file-text', text: 'Practical mastery of Word & PowerPoint for school projects and presentations.' },
+                { icon: 'shield', text: 'Safe, productive, and responsible computer and internet usage.' },
+                { icon: 'sparkles', text: 'Creative, simplified pedagogy proven with young learners and FahmTech.' }
+              ]
+            },
+            high: {
+              icon: 'code-2',
+              title: 'High School Computer Science',
+              desc: 'Guiding high schoolers with an MSc in AI & State Engineer background toward university-level skills.',
+              items: [
+                { icon: 'terminal', text: 'Clear algorithmic thinking and programming fundamentals with real examples.' },
+                { icon: 'table', text: 'Excel, Outlook, and structured digital productivity.' },
+                { icon: 'brain-circuit', text: 'Smart, ethical use of modern AI tools to support learning.' }
+              ]
+            },
+            video: {
+              icon: 'clapperboard',
+              title: 'Professional Video Design Courses',
+              desc: 'A standout extracurricular or paid course empowering students to produce impressive visual projects.',
+              items: [
+                { icon: 'image', text: 'Hands-on graphic design with Adobe Photoshop & Adobe Illustrator.' },
+                { icon: 'film', text: 'End-to-end professional video design from concept to final export.' },
+                { icon: 'wand-sparkles', text: 'Integrating AI tools to boost creative speed and production quality.' }
+              ]
+            }
+          },
+          certs: [
+            { icon: 'graduation-cap', badge: 'Official University Diploma • 2012', org: 'University of El Oued', title: 'Master in Computer Science — Distributed Systems & Artificial Intelligence', sub: 'Faculty of Sciences & Technology, Department of Computer Science' },
+            { icon: 'cpu', badge: 'Engineering Qualification', org: 'Computer Science', title: 'State Engineer in Computer Science', sub: 'Comprehensive engineering training in software, systems, and computing.' },
+            { icon: 'cctv', badge: 'State-Accredited Certificate • April 2015', org: 'ETA — Sétif', title: 'Alarm Systems, Video Surveillance & Telephone Switchboard Installation', sub: 'École de Technologie Appliquée, Sétif (Agréée par l’État)' },
+            { icon: 'folder-kanban', badge: 'Professional Certificate', org: 'Management', title: 'Project Management Certificate', sub: 'Structured planning and execution of educational courses and workshops.' }
+          ],
+          inviteOptions: [
+            'Middle & High School IT Classes',
+            'Professional Video Design Courses',
+            'Excel & Word Training Courses',
+            'IT Classes + Video Design + Office Courses'
+          ],
+          buildInvite: (school, prog) => `Hello Mr. Hicham Khezzane, this is the administration of ${school || 'our private school'}. We reviewed your CV and FahmTech page and would love to invite you for a demo class and interview regarding ${prog}. Please let us know your availability.`,
+          qaChips: [
+            { key: 'why', label: 'Why hire him without a public-school title?' },
+            { key: 'fahmtech', label: 'About FahmTech Page' },
+            { key: 'degrees', label: 'Verified Diplomas' },
+            { key: 'video', label: 'Video Design Courses' }
+          ],
+          qa: {
+            why: 'Hicham brings a rare combination: a creative explanation style that makes students truly understand (proven on FahmTech), 10 years of professional discipline as a State Engineer in Taxation, an MSc in AI & Distributed Systems, and hands-on experience teaching kids & training.',
+            fahmtech: 'FahmTech on Facebook is Hicham’s educational page featuring creative, simplified tech lessons—serving as a live teaching portfolio you can inspect directly.',
+            degrees: 'He holds a Master’s in Distributed Systems & AI (University of El Oued, 2012), State Engineer in Computer Science, a State-Accredited Certificate in Alarm/CCTV/Switchboard Installation (ETA Sétif, 2015), and a Project Management certificate.',
+            video: 'He delivers practical workshops in professional video design combining Photoshop, Illustrator, and modern AI content creation tools.',
+            contact: 'You can reach him directly at 0696550066 or khezzanehichamdev@gmail.com.',
+            fallback: 'I can answer questions about his verified diplomas (2012 MSc & 2015 ETA Sétif), kids teaching experience, FahmTech page, video courses, or contact details.'
+          }
+        },
+        ar: {
+          dir: 'rtl',
+          langBadge: 'EN',
+          nav_about: 'عني',
+          nav_resume: 'السيرة',
+          nav_programs: 'البرامج',
+          nav_certs: 'الشهادات',
+          nav_contact: 'تواصل',
+          nav_theme: 'المظهر',
+          status_badge: 'متاح للمدارس الخاصة',
+          verified_badge: 'موثّق',
+          full_name: 'هشام خزان',
+          sub_name: 'KHEZZANE HICHAM',
+          lbl_phone: 'الهاتف',
+          lbl_email: 'البريد',
+          lbl_loc: 'الموقع',
+          val_loc: 'الدبيلة، الوادي — الجزائر',
+          lbl_page: 'المنصة',
+          val_page: 'صفحة «فهم تك»',
+          btn_print: 'طباعة CV',
+          btn_demo: 'حصة تجريبية',
+          about_title: 'نبذة عني',
+          about_bio: 'نقطة قوتي الأساسية هي <strong>أسلوب الشرح الإبداعي والمبسّط</strong> الذي يحوّل المفاهيم التقنية المعقدة إلى فهم عميق وممتع يصل بسهولة إلى عقول التلاميذ—وهو ما أطبّقه يومياً في صفحتي التعليمية <strong>«فهم تك»</strong> ومن خلال خبرتي السابقة في تدريس الحاسوب للأطفال والتكوين. وبصفتي <strong>مهندس دولة في الضرائب بخبرة 10 سنوات</strong> وحاصلاً على <strong>ماستر في الأنظمة الموزعة والذكاء الاصطناعي</strong> (جامعة الوادي، 2012)، أجمع بين الانضباط المهني، الدقة التحليلية، والقدرة البيداغوجية الإبداعية لتقديم دروس الإعلام الآلي ودورات الإكسل والوورد وتصميم الفيديو.',
+          services_title: 'ماذا أقدّم لمدرستكم؟',
+          resume_title: 'السيرة المهنية والأكاديمية',
+          exp_heading: 'الخبرات العملية',
+          edu_heading: 'التكوين والشهادات',
+          skills_heading: 'الأدوات والبرامج المتقنة',
+          programs_title: 'البرامج الجاهزة للمدرسة',
+          tab_middle: 'المتوسط',
+          tab_high: 'الثانوي',
+          tab_video: 'تصميم الفيديو',
+          fahm_banner_sub: 'شاهد أسلوب الشرح على أرض الواقع',
+          fahm_banner_title: 'صفحة «فهم تك» (FahmTech) على فيسبوك',
+          fahm_banner_btn: 'زيارة الصفحة',
+          certs_title: 'الشهادات الرسمية والموثّقة',
+          contact_title: 'التواصل وحجز حصة تجريبية',
+          contact_phone_lbl: 'رقم الهاتف المباشر',
+          contact_email_lbl: 'البريد الإلكتروني',
+          invite_title: 'تجهيز رسالة دعوة لحصة تجريبية في ثوانٍ',
+          invite_school_lbl: 'اسم المدرسة الخاصة',
+          invite_school_ph: 'مثال: مدرسة النجاح الخاصة',
+          invite_prog_lbl: 'المسار المطلوب',
+          invite_btn: 'نسخ رسالة الدعوة الجاهزة',
+          ai_title: 'المساعد التعريفي لهشام خزان',
+          ai_sub: 'إجابات فورية لمديري المدارس',
+          ai_send: 'إرسال',
+          ai_ph: 'اكتب سؤالك هنا...',
+          ai_welcome: 'مرحباً بك! اختر سؤالاً جاهزاً أعلاه أو اكتب سؤالك بالأسفل لتتعرّف بسرعة على مؤهلات <strong>هشام خزان</strong>.',
+          toast_phone: 'تم نسخ رقم الهاتف: 0696550066',
+          toast_email: 'تم نسخ البريد الإلكتروني',
+          toast_invite: 'تم نسخ رسالة الدعوة بنجاح',
+          roles: [
+            'أسلوب شرح تقني إبداعي (فهم تك)',
+            'مهندس دولة في الضرائب (خبرة 10 سنوات)',
+            'ماستر ذكاء اصطناعي وأنظمة موزعة',
+            'مكوّن ومصمّم فيديو احترافي',
+            'مؤسس صفحة «فهم تك»'
+          ],
+          facts: [
+            { icon: 'briefcase', label: 'الخبرة', value: 'مهندس دولة في الضرائب (10 سنوات)' },
+            { icon: 'book-open', label: 'التدريس', value: 'المتوسط والثانوي + دورات فيديو' },
+            { icon: 'map-pin', label: 'الإقامة', value: 'الدبيلة، الوادي — الجزائر' },
+            { icon: 'check-circle-2', label: 'الحالة', value: 'متاح فوراً لحصة تجريبية', highlight: true }
+          ],
+          services: [
+            { icon: 'monitor', title: 'دروس الإعلام الآلي (متوسط وثانوي)', desc: 'تبسيط المنهاج الدراسي، مبادئ البرمجة والتفكير المنطقي، والتعامل الآمن والمنتج مع الحاسوب.' },
+            { icon: 'file-spreadsheet', title: 'دورات تكوينية في الإكسل والوورد وأوفيس', desc: 'دورات تطبيقية عملية في Excel وWord وPowerPoint وOutlook لإكساب التلاميذ والمتدربين مهارات مكتبية متقنة.' },
+            { icon: 'film', title: 'دورات التصميم الاحترافي للفيديوهات', desc: 'ورشات عملية لإنتاج الفيديوهات الاحترافية والتصميم بـ Photoshop وIllustrator وأدوات الذكاء الاصطناعي.' },
+            { icon: 'globe', title: 'تصميم المواقع وأسلوب «فهم تك»', desc: 'مبادئ تصميم المواقع الحديثة مع أسلوب الشرح الإبداعي المبسّط الموثّق في صفحة «فهم تك».' }
+          ],
+          exp: [
+            { icon: 'landmark', period: 'خبرة 10 سنوات', title: 'مهندس دولة في الضرائب', desc: 'عشر سنوات من الخبرة المهنية الميدانية في التنظيم الإداري، أنظمة المعلومات، والدقة التحليلية.' },
+            { icon: 'play-circle', period: 'حالياً', title: 'مؤسس وصانع محتوى إبداعي — صفحة «فهم تك»', desc: 'إيصال الفهم للتلاميذ والمتعلمين عبر شروحات تقنية إبداعية مبسّطة وفيديوهات تعليمية احترافية.' },
+            { icon: 'users', period: 'خبرة سابقة', title: 'مكوّن ومدرّس حاسوب للأطفال', desc: 'تدريس أساسيات الحاسوب للأطفال الصغار وتنشيط حصص التكوين التطبيقي.' },
+            { icon: 'code-2', period: 'ممارسة عملية', title: 'مبرمج ومصمّم غرافيك وفيديو احترافي', desc: 'البرمجة وتصميم الهويات البصرية والفيديوهات باستخدام Adobe وأدوات الذكاء الاصطناعي.' }
+          ],
+          edu: [
+            { icon: 'shield-check', period: 'أفريل 2015', title: 'تركيب أنظمة الإنذار والمراقبة والبدالة الهاتفية', desc: 'مدرسة التكنولوجيا التطبيقية (ETA) — سطيف' },
+            { icon: 'graduation-cap', period: 'سبتمبر 2012', title: 'ماستر أنظمة موزعة وذكاء اصطناعي', desc: 'جامعة الشهيد حمه لخضر — الوادي (قسم الإعلام الآلي)' },
+            { icon: 'kanban', period: 'تأهيل وتسيير', title: 'مهندس دولة في الإعلام الآلي + إدارة المشاريع', desc: 'تأهيل هندسي في علوم الحاسوب وشهادة في إدارة المشاريع' }
+          ],
+          skillCats: [
+            { key: 'all', label: 'الكل' },
+            { key: 'design', label: 'التصميم والمواقع' },
+            { key: 'office', label: 'الأوفيس والتدريس' },
+            { key: 'tech', label: 'البرمجة والذكاء الاصطناعي' }
+          ],
+          skills: [
+            { icon: 'globe', name: 'تصميم المواقع', cat: 'design', accent: true },
+            { icon: 'clapperboard', name: 'تصميم الفيديوهات الاحترافي', cat: 'design', accent: true },
+            { icon: 'image', name: 'Adobe Photoshop', cat: 'design', accent: true },
+            { icon: 'pen-tool', name: 'Adobe Illustrator', cat: 'design', accent: true },
+            { icon: 'graduation-cap', name: 'التدريس والتكوين', cat: 'office', accent: true },
+            { icon: 'table', name: 'Microsoft Excel', cat: 'office' },
+            { icon: 'file-text', name: 'Microsoft Word', cat: 'office' },
+            { icon: 'presentation', name: 'PowerPoint', cat: 'office' },
+            { icon: 'mail-check', name: 'Outlook', cat: 'office' },
+            { icon: 'terminal', name: 'البرمجة', cat: 'tech' },
+            { icon: 'brain-circuit', name: 'أدوات الذكاء الاصطناعي', cat: 'tech' },
+            { icon: 'folder-kanban', name: 'إدارة المشاريع', cat: 'office' },
+            { icon: 'cctv', name: 'كاميرات المراقبة والإنذار', cat: 'tech' }
+          ],
+          tracks: {
+            middle: {
+              icon: 'laptop',
+              title: 'دروس الإعلام الآلي — الطور المتوسط',
+              desc: 'تحويل حصة الإعلام الآلي إلى تطبيق عملي ممتع يبني لدى التلميذ ثقة ومهارات حقيقية.',
+              items: [
+                { icon: 'file-text', text: 'إتقان Word وPowerPoint لإنجاز البحوث والعروض المدرسية.' },
+                { icon: 'shield', text: 'الاستخدام الآمن والمنتج للحاسوب والإنترنت.' },
+                { icon: 'sparkles', text: 'أسلوب شرح مبسّط مستمد من خبرة تدريس الأطفال وصفحة «فهم تك».' }
+              ]
+            },
+            high: {
+              icon: 'code-2',
+              title: 'دروس الإعلام الآلي — الطور الثانوي',
+              desc: 'مرافقة تلاميذ الثانوي بخلفية مهندس دولة وماستر ذكاء اصطناعي لربط الدراسة بمهارات المستقبل.',
+              items: [
+                { icon: 'terminal', text: 'تبسيط منطق البرمجة والخوارزميات بأمثلة عملية واقعية.' },
+                { icon: 'table', text: 'إتقان Excel وOutlook والإنتاجية الرقمية استعداداً للجامعة.' },
+                { icon: 'brain-circuit', text: 'التعريف الواعي بكيفية توظيف أدوات الذكاء الاصطناعي في التعلّم.' }
+              ]
+            },
+            video: {
+              icon: 'clapperboard',
+              title: 'دورات التصميم الاحترافي للفيديوهات',
+              desc: 'ورشات عملية تمنح المدرسة الخاصة ميزة تنافسية وتخرّج تلاميذ قادرين على إنتاج محتوى بصري احترافي.',
+              items: [
+                { icon: 'image', text: 'التدريب التطبيقي على Adobe Photoshop وAdobe Illustrator.' },
+                { icon: 'film', text: 'إنتاج وتصميم الفيديوهات الاحترافية من الفكرة إلى الإخراج النهائي.' },
+                { icon: 'wand-sparkles', text: 'توظيف أحدث أدوات الذكاء الاصطناعي لرفع جودة وسرعة الإنتاج.' }
+              ]
+            }
+          },
+          certs: [
+            { icon: 'graduation-cap', badge: 'شهادة جامعية رسمية • 2012', org: 'جامعة الشهيد حمه لخضر — الوادي', title: 'ماستر في الإعلام الآلي — أنظمة موزعة وذكاء اصطناعي', sub: 'Master in Distributed Systems & Artificial Intelligence (Faculty of Sciences & Technology)' },
+            { icon: 'cpu', badge: 'تأهيل هندسي', org: 'هندسة الإعلام الآلي', title: 'مهندس دولة في الإعلام الآلي', sub: 'تكوين هندسي شامل في علوم الحاسوب، البرمجة، وهندسة الأنظمة.' },
+            { icon: 'cctv', badge: 'شهادة معتمدة من الدولة • أفريل 2015', org: 'مدرسة التكنولوجيا التطبيقية (ETA) — سطيف', title: 'تركيب أنظمة الإنذار والمراقبة عن بعد والبدالة الهاتفية', sub: "Installation Systèmes d'Alarme & Télésurveillance & Standard téléphonique" },
+            { icon: 'folder-kanban', badge: 'شهادة تكوينية', org: 'تسيير وتنظيم', title: 'شهادة في إدارة المشاريع', sub: 'تخطيط وتنظيم البرامج التربوية والورشات التكوينية بفاعلية.' }
+          ],
+          inviteOptions: [
+            'دروس الإعلام الآلي (المتوسط والثانوي)',
+            'دورات التصميم الاحترافي للفيديوهات',
+            'دورات تكوينية في الإكسل والوورد وأوفيس',
+            'الإعلام الآلي + دورات الفيديو + الأوفيس معاً'
+          ],
+          buildInvite: (school, prog) => `السلام عليكم الأستاذ هشام خزان، معكم إدارة ${school || 'مدرستنا الخاصة'}. اطلعنا على سيرتك الذاتية وصفحة «فهم تك»، ويسعدنا دعوتك لتقديم حصة تجريبية ومقابلة بخصوص ${prog}. يرجى التواصل معنا لتحديد الموعد.`,
+          qaChips: [
+            { key: 'why', label: 'لماذا أختاره رغم أنه ليس أستاذاً مرسّماً؟' },
+            { key: 'fahmtech', label: 'عن صفحة «فهم تك»' },
+            { key: 'degrees', label: 'الشهادات الموثّقة' },
+            { key: 'video', label: 'دورات تصميم الفيديو' }
+          ],
+          qa: {
+            why: 'أجمع بين أسلوب شرح إبداعي يركّز على إيصال الفهم الحقيقي للتلاميذ (موثّق في صفحة «فهم تك»)، وخبرة مهنية لمدة 10 سنوات كمهندس دولة في الضرائب، وماستر في الأنظمة الموزعة والذكاء الاصطناعي، إضافة إلى خبرتي السابقة في تدريس الأطفال والتكوين.',
+            fahmtech: 'صفحة «فهم تك» على فيسبوك هي منصتي التعليمية التي أقدّم فيها دروساً تقنية بطريقة إبداعية ومبسّطة، ويمكنكم زيارتها مباشرة من البطاقة الرئيسية.',
+            degrees: 'أحمل ماستر في الأنظمة الموزعة والذكاء الاصطناعي من جامعة الوادي (2012)، وصفة مهندس دولة في الإعلام الآلي، وشهادة معتمدة من ETA سطيف (2015) في تركيب أنظمة الإنذار والمراقبة والبدالة الهاتفية، وشهادة إدارة المشاريع.',
+            video: 'أؤطّر دورات عملية في التصميم الاحترافي للفيديوهات تجمع بين Photoshop وIllustrator وتوظيف أدوات الذكاء الاصطناعي في صناعة المحتوى البصري.',
+            contact: 'يمكنكم التواصل مباشرة عبر الهاتف 0696550066 أو البريد الإلكتروني khezzanehichamdev@gmail.com.',
+            fallback: 'يمكنني الإجابة عن الشهادات الموثّقة (ماستر 2012 وETA سطيف 2015)، الخبرة مع الأطفال، صفحة «فهم تك»، دورات تصميم الفيديو، أو بيانات التواصل.'
+          }
+        }
+      };
+
+      // Typing animation state
+      let roleIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+      let typingTimer = null;
+      const typingEl = document.getElementById('typingText');
+
+      function resetTyping() {
+        if (typingTimer) clearTimeout(typingTimer);
+        const roles = i18n[currentLang].roles;
+        roleIdx = 0;
+        charIdx = roles[0].length;
+        deleting = true;
+        typingEl.textContent = roles[0];
+        typingTimer = setTimeout(tickTyping, 2000);
+      }
+
+      function tickTyping() {
+        const roles = i18n[currentLang].roles;
+        const current = roles[roleIdx % roles.length];
+        if (deleting) {
+          charIdx--;
+          typingEl.textContent = current.slice(0, charIdx);
+          if (charIdx <= 0) {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            typingTimer = setTimeout(tickTyping, 320);
+            return;
+          }
+          typingTimer = setTimeout(tickTyping, 36);
+        } else {
+          charIdx++;
+          typingEl.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            deleting = true;
+            typingTimer = setTimeout(tickTyping, 2200);
+            return;
+          }
+          typingTimer = setTimeout(tickTyping, 65);
+        }
+      }
+
+      function renderLanguage(lang) {
+        currentLang = lang;
+        const d = i18n[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = d.dir;
+        document.getElementById('langBadge').textContent = d.langBadge;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (d[key]) el.textContent = d[key];
+        });
+
+        document.getElementById('aboutBio').innerHTML = d.about_bio;
+        document.getElementById('schoolNameInput').placeholder = d.invite_school_ph;
+        document.getElementById('chatInput').placeholder = d.ai_ph;
+
+        // Facts
+        document.getElementById('factsGrid').innerHTML = d.facts.map((f) => `
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-[#e3eded] dark:bg-vcard-surface/70 border border-petrol-100 dark:border-white/5 px-3.5 py-3">
+            <span class="inline-flex items-center gap-1.5 rounded-lg bg-white dark:bg-teal-500/15 border border-petrol-100 dark:border-transparent px-2.5 py-1 text-[11px] font-bold text-petrol-700 dark:text-teal-300 shrink-0">
+              <i data-lucide="${f.icon}" class="h-3.5 w-3.5 text-petrol-600 dark:text-teal-400"></i>
+              ${f.label}
+            </span>
+            <span class="font-bold text-end ${f.highlight ? 'text-petrol-600 dark:text-emerald-400' : 'text-petrol-900 dark:text-slate-100'}">${f.value}</span>
+          </div>
+        `).join('');
+
+        // Services (with tactile micro-interaction)
+        document.getElementById('servicesGrid').innerHTML = d.services.map((s) => `
+          <div class="group rounded-2xl bg-[#e3eded] dark:bg-vcard-surface/60 border border-petrol-100 dark:border-white/5 p-5 space-y-2.5 hover:-translate-y-0.5 hover:border-petrol-500/60 hover:shadow-lg hover:shadow-petrol-900/5 transition-all duration-200">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-600 text-white shadow-sm group-hover:scale-105 transition-transform">
+              <i data-lucide="${s.icon}" class="h-5 w-5"></i>
+            </div>
+            <h4 class="font-extrabold text-sm text-petrol-900 dark:text-white">${s.title}</h4>
+            <p class="text-xs leading-6 text-slate-600 dark:text-slate-300">${s.desc}</p>
+          </div>
+        `).join('');
+
+        // Experience
+        document.getElementById('expTimeline').innerHTML = d.exp.map((item) => `
+          <div class="relative">
+            <span class="timeline-dot h-2.5 w-2.5 rounded-full bg-petrol-600 dark:bg-teal-400 ring-4 ring-[#f2f6f6] dark:ring-vcard-card"></span>
+            <span class="inline-flex items-center gap-1 rounded-md bg-petrol-50 dark:bg-white/10 px-2 py-0.5 text-[10px] font-bold text-petrol-700 dark:text-teal-300">
+              <i data-lucide="${item.icon}" class="h-3 w-3"></i>
+              ${item.period}
+            </span>
+            <h4 class="text-sm font-extrabold text-petrol-900 dark:text-white mt-1">${item.title}</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+        `).join('');
+
+        // Education
+        document.getElementById('eduTimeline').innerHTML = d.edu.map((item) => `
+          <div class="relative">
+            <span class="timeline-dot h-2.5 w-2.5 rounded-full bg-petrol-500 dark:bg-teal-400 ring-4 ring-[#f2f6f6] dark:ring-vcard-card"></span>
+            <span class="inline-flex items-center gap-1 rounded-md bg-petrol-50 dark:bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-petrol-700 dark:text-teal-300">
+              <i data-lucide="${item.icon}" class="h-3 w-3"></i>
+              ${item.period}
+            </span>
+            <h4 class="text-sm font-extrabold text-petrol-900 dark:text-white mt-1">${item.title}</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${item.desc}</p>
+          </div>
+        `).join('');
+
+        // Filterable Skills with Icons
+        let activeSkillCat = 'all';
+        function renderSkillPills(catKey) {
+          activeSkillCat = catKey;
+          const bar = document.getElementById('skillFilterBar');
+          bar.innerHTML = d.skillCats.map((c) => `
+            <button type="button" data-scat="${c.key}" class="scat-btn rounded-full px-3 py-1 text-[11px] font-bold transition ${
+              c.key === activeSkillCat
+                ? 'bg-petrol-600 text-white shadow-sm'
+                : 'bg-petrol-50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-petrol-100 dark:hover:bg-white/10'
+            }">${c.label}</button>
+          `).join('');
+          bar.querySelectorAll('.scat-btn').forEach((btn) => {
+            btn.addEventListener('click', () => renderSkillPills(btn.getAttribute('data-scat')));
+          });
+          const list = activeSkillCat === 'all' ? d.skills : d.skills.filter((sk) => sk.cat === activeSkillCat);
+          document.getElementById('skillsPills').innerHTML = list.map((sk) => `
+            <span class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5 ${
+              sk.accent
+                ? 'bg-petrol-600 text-white shadow-sm'
+                : 'bg-petrol-50 dark:bg-white/5 border border-petrol-100 dark:border-white/10 text-petrol-900 dark:text-slate-200'
+            }">
+              <i data-lucide="${sk.icon}" class="h-3.5 w-3.5 ${sk.accent ? 'text-emerald-200' : 'text-petrol-600 dark:text-teal-400'}"></i>
+              <span>${sk.name}</span>
+            </span>
+          `).join('');
+          refreshIcons();
+        }
+        renderSkillPills('all');
+
+        // Certificates
+        document.getElementById('certsList').innerHTML = d.certs.map((c) => `
+          <div class="rounded-2xl border border-petrol-100 dark:border-white/10 bg-[#e3eded] dark:bg-vcard-surface/70 p-5 flex items-start gap-4">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-petrol-600 text-white shadow-sm">
+              <i data-lucide="${c.icon}" class="h-5 w-5"></i>
+            </div>
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-white dark:bg-teal-500/15 border border-petrol-200 dark:border-transparent px-2.5 py-0.5 text-[11px] font-bold text-petrol-700 dark:text-teal-300">${c.badge}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">${c.org}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-petrol-900 dark:text-white">${c.title}</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300">${c.sub}</p>
+            </div>
+          </div>
+        `).join('');
+
+        // Invite Select
+        const sel = document.getElementById('programSelect');
+        sel.innerHTML = d.inviteOptions.map((opt) => `<option value="${opt}">${opt}</option>`).join('');
+
+        // QA Chips & Welcome
+        document.getElementById('qaChips').innerHTML = d.qaChips.map((chip) => `
+          <button type="button" data-q="${chip.key}" class="qa-chip rounded-full border border-petrol-200 dark:border-white/10 bg-petrol-50/60 dark:bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-petrol-900 dark:text-slate-200 hover:bg-petrol-600 hover:text-white hover:border-petrol-600 transition">
+            ${chip.label}
+          </button>
+        `).join('');
+        document.getElementById('chatLog').innerHTML = `
+          <div class="rounded-2xl bg-petrol-50 dark:bg-white/5 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            ${d.ai_welcome}
+          </div>
+        `;
+        document.querySelectorAll('.qa-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const key = chip.getAttribute('data-q');
+            appendMessage('user', chip.textContent.trim());
+            setTimeout(() => appendMessage('bot', i18n[currentLang].qa[key] || i18n[currentLang].qa.why), 150);
+          });
+        });
+
+
+        resetTyping();
+        refreshIcons();
+      }
+
+      // Tab Switching
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      function switchTab(tabId) {
+        navTabs.forEach((btn) => {
+          const active = btn.getAttribute('data-tab') === tabId;
+          btn.className = active
+            ? 'nav-tab flex flex-col items-center justify-center gap-1 rounded-xl px-2.5 py-2 lg:w-16 text-[11px] font-bold bg-petrol-600 text-white shadow-sm transition'
+            : 'nav-tab flex flex-col items-center justify-center gap-1 rounded-xl px-2.5 py-2 lg:w-16 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-petrol-600 dark:hover:text-teal-300 transition';
+        });
+        panels.forEach((p) => {
+          if (p.id === 'panel-' + tabId) {
+            p.classList.remove('hidden', 'panel-active');
+            void p.offsetWidth;
+            p.classList.add('panel-active');
+            const mainCard = p.closest('main');
+            if (mainCard) mainCard.scrollTop = 0;
+          } else {
+            p.classList.add('hidden');
+            p.classList.remove('panel-active');
+          }
+        });
+      }
+      navTabs.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+      document.getElementById('goContactBtn').addEventListener('click', () => switchTab('contact'));
+
+      // Language Toggle
+      document.getElementById('langToggle').addEventListener('click', () => {
+        renderLanguage(currentLang === 'en' ? 'ar' : 'en');
+      });
+
+      // Theme Toggle (Light White + Petrol Green default)
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        const isDark = htmlEl.classList.contains('dark');
+        themeToggle.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="h-4 w-4"></i><span class="hidden lg:inline" data-i18n="nav_theme">${i18n[currentLang].nav_theme}</span>`;
+        refreshIcons();
+      });
+
+      // Copy & Print
+      document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText('0696550066', i18n[currentLang].toast_phone));
+      document.getElementById('copyEmailBtn').addEventListener('click', () => copyText('khezzanehichamdev@gmail.com', i18n[currentLang].toast_email));
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // Demo Invitation Form
+      document.getElementById('inviteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const school = document.getElementById('schoolNameInput').value.trim();
+        const prog = document.getElementById('programSelect').value;
+        const msg = i18n[currentLang].buildInvite(school, prog);
+        const preview = document.getElementById('invitePreview');
+        preview.textContent = msg;
+        preview.classList.remove('hidden');
+        copyText(msg, i18n[currentLang].toast_invite);
+      });
+
+      // Assistant Drawer
+      const assistantDrawer = document.getElementById('assistantDrawer');
+      function openAssistant() {
+        assistantDrawer.classList.remove('hidden');
+        assistantDrawer.classList.add('flex');
+      }
+      function closeAssistant() {
+        assistantDrawer.classList.add('hidden');
+        assistantDrawer.classList.remove('flex');
+      }
+      document.getElementById('openAssistantCardBtn').addEventListener('click', openAssistant);
+      document.getElementById('closeAssistantBtn').addEventListener('click', closeAssistant);
+      assistantDrawer.addEventListener('click', (e) => { if (e.target === assistantDrawer) closeAssistant(); });
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function appendMessage(role, text) {
+        const chatLog = document.getElementById('chatLog');
+        const div = document.createElement('div');
+        div.className = 'flex ' + (role === 'user' ? 'justify-end' : 'justify-start');
+        div.innerHTML = role === 'user'
+          ? `<div class="rounded-2xl bg-petrol-600 px-4 py-2 text-xs sm:text-sm font-bold text-white max-w-[85%]">${escapeHtml(text)}</div>`
+          : `<div class="rounded-2xl bg-petrol-50 dark:bg-white/10 px-4 py-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed max-w-[90%]">${escapeHtml(text)}</div>`;
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+      function answerFreeText(q) {
+        const low = q.toLowerCase();
+        const qa = i18n[currentLang].qa;
+        if (low.includes('فهم') || low.includes('fahm') || low.includes('facebook') || low.includes('صفح')) return qa.fahmtech;
+        if (low.includes('شهاد') || low.includes('ماستر') || low.includes('master') || low.includes('degree') || low.includes('diploma') || low.includes('eta')) return qa.degrees;
+        if (low.includes('فيديو') || low.includes('video') || low.includes('تصميم') || low.includes('photoshop')) return qa.video;
+        if (low.includes('أستاذ') || low.includes('استاذ') || low.includes('teacher') || low.includes('why') || low.includes('لماذا')) return qa.why;
+        if (low.includes('هاتف') || low.includes('phone') || low.includes('email') || low.includes('contact') || low.includes('تواصل')) return qa.contact;
+        return qa.fallback;
+      }
+      document.getElementById('chatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        const val = input.value.trim();
+        if (!val) return;
+        appendMessage('user', val);
+        input.value = '';
+        setTimeout(() => appendMessage('bot', answerFreeText(val)), 150);
+      });
+
+      // Petrol-Green Digital Constellation Canvas
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let particles = [];
+      let animId = null;
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(48, Math.max(20, Math.floor(window.innerWidth / 30)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.38,
+            vy: (Math.random() - 0.5) * 0.38,
+            r: Math.random() * 1.8 + 1.1
+          });
+        }
+      }
+
+      function drawCanvas() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isDark = htmlEl.classList.contains('dark');
+        const dotColor = 'rgba(45, 212, 191, 0.58)';
+        const lineColor = 'rgba(31, 138, 150, 0.22)';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        animId = requestAnimationFrame(drawCanvas);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        renderLanguage('en');
+        resizeCanvas();
+        if (animId) cancelAnimationFrame(animId);
+        drawCanvas();
+      });
+      renderLanguage('en');
+    })();
+  </script>
+</body>
+</html>
